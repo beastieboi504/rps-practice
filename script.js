@@ -16,7 +16,6 @@ function getComputerChoice(){
 function getHumanChoice(){
     let humanChoice = prompt("rock,paper, scissors?");
     if(humanChoice == null){
-        alert('game cancelled');
         return null;
     }
     humanChoice = humanChoice.toLowerCase();
@@ -31,7 +30,6 @@ function getHumanChoice(){
         while(humanChoice != 'rock' && humanChoice != 'paper' && humanChoice != 'scissors'){
             humanChoice = prompt('try again!');
             if(humanChoice == null){
-                alert('game cancelled');
                 return null;
             }
             humanChoice = humanChoice.toLowerCase();
@@ -75,8 +73,10 @@ function playGame(){
     
     if(computerScore > humanScore){
         return ("Computer Wins!!");
-    }else{
+    }else if(humanScore > computerScore){
         return ("Human Wins!!")
+    }else{
+        return("Game cancelled!!")
     }
 }
 console.log(playGame())
