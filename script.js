@@ -43,9 +43,7 @@ let resultDisplay = document.createElement('div');
 
 function playRound(humanChoice, computerChoice){
     
-    if (humanChoice === computerChoice) {
-        resultDisplay.textContent = "It's a tie";
-    }
+    
 
     if (
         (humanChoice === "rock" && computerChoice === "scissors") ||
@@ -54,6 +52,8 @@ function playRound(humanChoice, computerChoice){
     ) {
         humanScore += 1;
         resultDisplay.textContent = `Player wins this round! Your score is ${humanScore} and computer score = ${computerScore}`;
+    }else if (humanChoice === computerChoice) {
+        resultDisplay.textContent = `It's a tie. Your score is ${humanScore} and computer score = ${computerScore}`;
     } else {
         computerScore += 1;
         resultDisplay.textContent = `Computer wins this round! Your score is ${humanScore} and computer score = ${computerScore}`;
@@ -92,10 +92,7 @@ button3.addEventListener('click', (e) => {
     playRound('scissors', getComputerChoice());
     
 });
-button2.setAttribute('style', 'width: 100px; height: 40px; background-color: black; color: white;');
-button2.addEventListener('click', (e) => 'paper');
-button3.setAttribute('style', 'width: 100px; height: 40px; background-color: black; color: white;');
-button3.addEventListener('click', (e) => 'scissors');
+
 
 document.body.appendChild(container);
 
