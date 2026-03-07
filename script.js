@@ -39,10 +39,12 @@ function getHumanChoice(){
     
     
 }
-function playRound(humanChoice, computerChoice){
+let resultDisplay = document.createElement('div');
 
+function playRound(humanChoice, computerChoice){
+    
     if (humanChoice === computerChoice) {
-        return "It's a tie!";
+        resultDisplay.textContent = "It's a tie";
     }
 
     if (
@@ -51,32 +53,55 @@ function playRound(humanChoice, computerChoice){
         (humanChoice === "scissors" && computerChoice === "paper")
     ) {
         humanScore += 1;
-        return "Player wins this round!";
+        resultDisplay.textContent = `Player wins this round! Your score is ${humanScore} and computer score = ${computerScore}`;
     } else {
         computerScore += 1;
-        return "Computer wins this round!";
+        resultDisplay.textContent = `Computer wins this round! Your score is ${humanScore} and computer score = ${computerScore}`;
     }
-}
-function playGame(){
-    let num = 0;
-    while(num <= 5){
-        let humanSelection = getHumanChoice();
-        if(humanSelection == null){
-            break;
+    if(humanScore == 5 || computerScore == 5){
+        if(humanScore > computerScore){
+            resultDisplay.textContent = 'You Won!! 🙌🎉';
+        }else if(humanScore < computerScore){
+            resultDisplay.textContent = 'You lost, Computer Won!!';
+        }else{
+            resultDisplay.textContent = "It's a tie";
         }
-        let computerSelection = getComputerChoice();
-        console.log(playRound(humanSelection, computerSelection));
-        
-        num++;
-        
-    }
-    
-    if(computerScore > humanScore){
-        return ("Computer Wins!!");
-    }else if(humanScore > computerScore){
-        return ("Human Wins!!")
-    }else{
-        return("Game cancelled!!")
+        humanScore = 0;
+        computerScore = 0;
     }
 }
-console.log(playGame())
+
+let container = document.createElement('div');
+let button1 = document.createElement('button');
+let button2 = document.createElement('button');
+let button3 = document.createElement('button');
+
+button1.textContent = 'rock';
+button2.textContent = 'paper';
+button3.textContent = 'scissors';
+button1.setAttribute('style', 'width: 100px; height: 40px; background-color: black; color: white;');
+button1.addEventListener('click', (e) => {
+    playRound('rock', getComputerChoice());
+    
+});
+button2.addEventListener('click', (e) => {
+    playRound('paper', getComputerChoice());
+    
+});
+button3.addEventListener('click', (e) => {
+    playRound('scissors', getComputerChoice());
+    
+});
+button2.setAttribute('style', 'width: 100px; height: 40px; background-color: black; color: white;');
+button2.addEventListener('click', (e) => 'paper');
+button3.setAttribute('style', 'width: 100px; height: 40px; background-color: black; color: white;');
+button3.addEventListener('click', (e) => 'scissors');
+
+document.body.appendChild(container);
+
+container.appendChild(button1);
+container.appendChild(button2);
+container.appendChild(button3);
+container.setAttribute('style', 'display: flex; justify-content: space-evenly;');
+
+document.body.appendChild(resultDisplay);

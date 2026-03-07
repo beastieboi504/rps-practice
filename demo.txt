@@ -1,3 +1,17 @@
-let humanSelection = getHumanChoice();
-let computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection)
+function playGame(){
+
+    let humanSelection = getHumanChoice();
+    if(humanSelection == null){
+        return 'Game Cancelled';
+    }
+    let computerSelection = getComputerChoice();
+    console.log(playRound(humanSelection, computerSelection));
+
+    if(computerScore > humanScore){
+        return ("Computer Wins!!");
+    }else if(humanScore > computerScore){
+        return ("Human Wins!!");
+    }else{
+        return("Game cancelled!!");
+    }
+}
